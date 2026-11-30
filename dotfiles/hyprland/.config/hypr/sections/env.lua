@@ -17,7 +17,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("[workspace 1 silent] spotify-launcher")
     hl.exec_cmd("[workspace 3 silent] firefox")
     hl.exec_cmd("[workspace 6 silent] obsidian --enable-features=UseOzonePlatform --ozone-platform=wayland")
-    hl.exec_cmd("[workspace 1 silent] steam")
+    hl.exec_cmd("[workspace 1 silent] sleep 4 && steam")
     hl.exec_cmd("vesktop")
     hl.exec_cmd("waybar")
 
