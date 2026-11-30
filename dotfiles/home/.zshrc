@@ -18,6 +18,7 @@ setopt CHECK_WINDOW            # shopt -s checkwinsize
 autoload -Uz compinit
 compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # completion-ignore-case
+zstyle ':completion:*' show-all all                          # show-all-if-ambiguous
 
 # (zsh has noclobber on by default — matches `set -o noclobber`)
 
