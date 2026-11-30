@@ -20,7 +20,7 @@ hl.device({
 --- KEYBINDS ---
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local terminal = "kitty"
-local file_manager = "thunar"
+local file_manager = "luciole"
 local launcher = "~/.config/rofi/menus/launcher.sh"
 local switcher = "~/.config/rofi/menus/switcher.sh"
 local cliphist = "~/.config/rofi/menus/cliphist.sh"
