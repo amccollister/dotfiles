@@ -28,8 +28,28 @@ fi
 
 # 3. Stow dotfiles
 echo ""
-echo "[3/3] Stowing dotfiles..."
+echo "[3/4] Stowing dotfiles..."
 stow -t ~ dotfiles/*
+
+# 4. Configure greetd + Noctalia Greeter (requires root)
+echo ""
+echo "[4/4] Configuring greetd + Noctalia Greeter..."
+sudo systemctl enable --now greetd
+test -f /etc/greetd/config.toml || sudo tee /etc/greetd/config.toml > /dev/null << 'EOF'
+default_session = {
+    user = "greeter",
+    command = "noctalia-greeter-session"
+}
+EOF
+# Ensure greeter state directory exists with correct permissions
+sudo install -d -o greetd -g greetd -m 0750 /var/lib/noctalia-greeter
+test -f /usr/share/polkit-1/actions/*.noctalia.policy || echo "⚠ Polkit action not found — verify noctalia-greeter package is installed"
+# Enable passwordless sync for current user (non-interactive, safe to re-run)
+if command -v noctalia-greeter &>/dev/null; then
+    USER=$(whoami)
+    sudo noctalia-greeter passwordless-sync enable "$USER" 2>/dev/null || true
+fi
+echo "  greetd enabled. Reboot for greeter to take effect."
 
 echo ""
 echo "Done. Review ~/.config/ for any packages that need manual configuration."
