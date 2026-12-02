@@ -1,8 +1,8 @@
 config_version = 20
 
 [accessibility]
-font_scale = 1.2000000104308128
-ui_scale = 1.2000000104308128
+font_scale = 1.2
+ui_scale = 1.2
 
 [audio]
 colorize_icons = true
@@ -13,7 +13,7 @@ order = ["status"]
     [bar.status]
     auto_hide_delay_ms = 2000
     auto_hide_reserve_space = true
-    background_opacity = 0.8999999798834324
+    background_opacity = 0.9
     border_width = 2.0
     capsule = true
     capsule_padding = 5.0
@@ -33,13 +33,13 @@ order = ["status"]
         "caffeine",
         "notifications"
     ]
-    font_scale = 0.8499999884516001
+    font_scale = 0.85
     font_weight = 400
     layer = "overlay"
     margin_ends = "0%"
     padding = 12
     position = "bottom"
-    scale = 1.5000000149011612
+    scale = 1.5
     start = ["session", "Updates", "launcher", "wallpaper", "workspaces"]
     thickness = 43
     widget_spacing = 8
@@ -50,8 +50,8 @@ connection_notifications = true
 
 [brightness]
 enable_ddcutil = true
-minimum_brightness = 0.09999999776482582
-scheduled_day_brightness = 0.979999978095293
+minimum_brightness = 0.1
+scheduled_day_brightness = 0.98
 sync_all_monitors = true
 
 [control_center]
@@ -74,14 +74,14 @@ widget_order = []
     [desktop_widgets.widget]
 
 [dock]
-background_opacity = 0.8999999798834324
+background_opacity = 0.9
 border_width = 2.0
 colorize_icons = true
 icon_shadow = true
-inactive_scale = 0.800000011920929
+inactive_scale = 0.8
 launcher_custom_image_colorize = true
 launcher_position = "start"
-magnification_scale = 1.5000000074505806
+magnification_scale = 1.5
 show_dots = true
 
 [location]
@@ -101,25 +101,25 @@ enabled = true
 temperature_day = 6000
 
 [notification]
-background_opacity = 0.8999999798834324
+background_opacity = 0.9
 border_width = 2.0
 colorize_icons = true
 follow_focused_output = true
 layer = "overlay"
 newest_on_edge = true
-scale = 1.1000000089406967
+scale = 1.1
 
 [osd]
-background_opacity = 0.8999999798834324
+background_opacity = 0.9
 border_width = 2.0
 follow_focused_output = true
 hide_delay_ms = 2000
 position_vertical = "center_left"
-scale = 1.1000000089406967
+scale = 1.1
 
 [shell]
 clipboard_history_max_entries = 1000
-corner_radius_scale = 1.5000000223517418
+corner_radius_scale = 1.5
 date_format = ""
 external_ip_enabled = true
 font_family = "Jost*"
@@ -130,7 +130,7 @@ settings_expand_all_groups = true
 settings_window_translucent = true
 
     [shell.animation]
-    speed = 0.6000000089406967
+    speed = 0.6
 
     [shell.greeter_sync]
     auto_sync = true
@@ -168,7 +168,7 @@ settings_window_translucent = true
     annotate = true
     confirm_region = true
     copy_on_close = true
-    region_dim_opacity = 0.4999999888241291
+    region_dim_opacity = 0.5
     save_to_file = false
 
         [[shell.session.actions]]
@@ -217,7 +217,7 @@ settings_window_translucent = true
         variant = "default"
 
     [shell.shadow]
-    alpha = 0.7499999832361937
+    alpha = 0.75
 
     [shell.window_switcher]
     colorize_icons = true

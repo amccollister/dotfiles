@@ -63,7 +63,12 @@ require("lazy").setup({
 
     -- Mason package manager for LSPs, formatters, linters
     { "williamboman/mason.nvim", opts = {} },
-    { "williamboman/mason-lspconfig.nvim", opts = {} },
+    {
+      "williamboman/mason-lspconfig.nvim",
+      opts = {
+        ensure_installed = { "lua_ls", "pyright" },
+      },
+    },
 
     -- Snacks: file picker, git signs, notify, which-key, and more
     {
