@@ -20,17 +20,13 @@ setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 setopt INC_APPEND_HISTORY      # append history on every command (replaces PROMPT_COMMAND)
 setopt AUTO_CD                 # shopt -s autocd
 
-# Additional completions (zsh-completions) — must be before compinit
+# Additional completions (zsh-completions)
 fpath=(/usr/share/zsh/vendor-completions $fpath)
 
 # Completion
 autoload -Uz compinit
 compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # completion-ignore-case
-zstyle ':completion:*' show-all all                          # show-all-if-ambiguous
-
-# Ensure Tab triggers completion (safety net)
-bindkey '^I' complete-word
 
 # Syntax highlighting & autosuggestions
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
