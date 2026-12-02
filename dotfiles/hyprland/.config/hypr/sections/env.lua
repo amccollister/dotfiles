@@ -19,7 +19,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("[workspace 6 silent] obsidian --enable-features=UseOzonePlatform --ozone-platform=wayland")
     hl.exec_cmd("[workspace 1 silent] sleep 4 && steam")
     hl.exec_cmd("vesktop")
-    hl.exec_cmd("waybar")
+    -- hl.exec_cmd("waybar")
 
     -- store clipboard history
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -27,7 +27,7 @@ hl.on("hyprland.start", function()
 end)
 
 -- exec on reload
-hl.on("config.reloaded", function()
-    hl.exec_cmd("pkill waybar; waybar")
-end)
+-- hl.on("config.reloaded", function()
+--     hl.exec_cmd("pkill waybar; waybar")
+-- end)
 
