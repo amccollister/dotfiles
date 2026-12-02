@@ -58,14 +58,14 @@ yeet(){ pacman -Qqt | fzf --multi --preview 'pacman -Qi {1}' | xargs -ro sudo pa
 # pkgfile command-not-found
 source /usr/share/doc/pkgfile/command-not-found.zsh
 
-# Shell history & navigation (before fzf so atuin can integrate with its bindings)
-eval "$(atuin init zsh)"
-eval "$(zoxide init zsh)"
-
-# Setup and source fzf
+# Setup and source fzf (before atuin so atuin can override Ctrl+R)
 eval "$(fzf --zsh)"
 export FZF_CTRL_T_COMMAND='fd . --type f -H'
 export FZF_ALT_C_COMMAND='fd . --type d -H'
+
+# Shell history & navigation (after fzf so atuin's Ctrl+R takes precedence)
+eval "$(atuin init zsh)"
+eval "$(zoxide init zsh)"
 
 # BEGIN_KITTY_SHELL_INTEGRATION
 if test -n "$KITTY_INSTALLATION_DIR" -a -e "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; then source "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; fi
