@@ -12,13 +12,20 @@ HISTSIZE=100000
 setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 setopt INC_APPEND_HISTORY      # append history on every command (replaces PROMPT_COMMAND)
 setopt AUTO_CD                 # shopt -s autocd
-setopt CHECK_WINDOW            # shopt -s checkwinsize
 
 # Completion
 autoload -Uz compinit
 compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # completion-ignore-case
 zstyle ':completion:*' show-all all                          # show-all-if-ambiguous
+
+# Additional completions (zsh-completions)
+fpath=(/usr/share/zsh/vendor-completions $fpath)
+
+# Syntax highlighting & autosuggestions
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+ZSH_HIGHLIGHT_STYLES[default]='none'
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # (zsh has noclobber on by default — matches `set -o noclobber`)
 
@@ -28,8 +35,8 @@ alias ls='ls --color=auto'
 alias grep='grep --color'
 alias mv='mv -i'
 
-# Prompt (ported from the bash PS1)
-PROMPT='%F{magenta}[%F{green}%n@%m %F{blue}%1~%F{magenta}]%f %# '
+# Prompt — starship
+eval "$(starship init zsh)"
 
 eval "$(dircolors)"
 
@@ -44,16 +51,13 @@ yeet(){ pacman -Qqt | fzf --multi --preview 'pacman -Qi {1}' | xargs -ro sudo pa
 # pkgfile command-not-found
 source /usr/share/doc/pkgfile/command-not-found.zsh
 
-# Source the wal theme for terminals and TTYs
-(cat ~/.cache/wal/sequences &)
-source ~/.cache/wal/colors-tty.sh
-
 # Setup and source fzf
 eval "$(fzf --zsh)"
 export FZF_CTRL_T_COMMAND='fd . --type f -H'
 export FZF_ALT_C_COMMAND='fd . --type d -H'
 
-# Source zoxide
+# Shell history & navigation
+eval "$(atuin init zsh)"
 eval "$(zoxide init zsh)"
 
 # BEGIN_KITTY_SHELL_INTEGRATION
