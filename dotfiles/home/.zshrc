@@ -36,6 +36,8 @@ source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # aliases
 alias abort='sudo pacman -Qtdq | sudo pacman -Rns -'
+alias vi='nvim'
+alias vim='nvim'
 alias ls='eza --icons=auto'
 alias ll='eza -l --git --icons=auto'
 alias cat='bat'
@@ -55,8 +57,18 @@ source /usr/share/doc/pkgfile/command-not-found.zsh
 
 # Setup and source fzf (before atuin so atuin can override Ctrl+R)
 eval "$(fzf --zsh)"
-export FZF_CTRL_T_COMMAND='fd . --type f -H'
-export FZF_ALT_C_COMMAND='fd . --type d -H'
+
+# fzf defaults: consistent styling + fd as file search
+export FZF_DEFAULT_OPTS="--layout=reverse --border --preview-window=wrap"
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+
+# Ctrl+T: file picker with bat preview
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}'"
+
+# Alt+C: directory picker with eza preview
+export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+export FZF_ALT_C_OPTS="--preview 'eza -la --icons=auto {}'"
 
 # Shell history & navigation (after fzf so atuin's Ctrl+R takes precedence)
 eval "$(atuin init zsh)"
