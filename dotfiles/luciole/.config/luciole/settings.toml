@@ -1,11 +1,13 @@
 schema_version = 1
 
 [browser]
+always_show_full_path = true
 always_show_status_bar = true
 chooser_hidden_last = true
 chooser_show_hidden = true
 chooser_show_preview = true
 directories_first = true
+drop_action = "move"
 expandable_folders = true
 filename_truncation = "end"
 group_by = "none"
