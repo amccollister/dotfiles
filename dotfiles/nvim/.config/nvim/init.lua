@@ -39,11 +39,10 @@ require("lazy").setup({
       "nvim-treesitter/nvim-treesitter",
       build = ":TSUpdate",
       config = function()
-        require("nvim-treesitter.configs").setup({
+        require("nvim-treesitter").setup({
           ensure_installed = { "c", "lua", "python", "rust", "toml", "yaml", "json" },
           highlight = { enable = true },
           indent = { enable = true },
-          auto_install = false,
         })
       end,
     },
@@ -52,17 +51,13 @@ require("lazy").setup({
     {
       "neovim/nvim-lspconfig",
       config = function()
-        local lspconfig = require("lspconfig")
-        -- Use mason for language server management
         local mason_lspconfig = require("mason-lspconfig")
         mason_lspconfig.setup({
           ensure_installed = { "lua_ls", "pyright" },
         })
-        mason_lspconfig.setup_handlers({
-          function(server)
-            lspconfig[server].setup({})
-          end,
-        })
+        -- Setup specific servers (nvim 0.11+ API)
+        vim.lsp.config("lua_ls", {})
+        vim.lsp.config("pyright", {})
       end,
     },
 
@@ -109,10 +104,5 @@ require("lazy").setup({
       },
     },
 
-    -- Matugen: dynamic colorschemes from wallpaper
-    { import = "plugins.matugen" },
   },
 })
-
-local ok, matugen = pcall(require, 'matugen')
-if ok then matugen.setup() end
