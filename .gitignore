@@ -1,1 +1,11 @@
 geo.toml
+
+# exclude local agent files
+AGENTS.md
+TODO.md
+
+# exclude local color configs
+themes
+colors.toml
+noctalia.lua
+noctalia.toml
