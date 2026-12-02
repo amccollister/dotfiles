@@ -1,3 +1,10 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 #
 # ~/.zshrc
 #
@@ -35,10 +42,10 @@ alias ls='ls --color=auto'
 alias grep='grep --color'
 alias mv='mv -i'
 
-# Prompt — starship
-eval "$(starship init zsh)"
+# prompt — p10k
+source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 
-eval "$(dircolors)"
+
 
 # make discord suck less
 alias discord='discord --ignore-gpu-blocklist --disable-features=UseOzonePlatform --enable-features=VaapiVideoDecoder --use-gl=desktop --enable-gpu-rasterization --enable-zero-copy'
@@ -51,18 +58,21 @@ yeet(){ pacman -Qqt | fzf --multi --preview 'pacman -Qi {1}' | xargs -ro sudo pa
 # pkgfile command-not-found
 source /usr/share/doc/pkgfile/command-not-found.zsh
 
+# Shell history & navigation (before fzf so atuin can integrate with its bindings)
+eval "$(atuin init zsh)"
+eval "$(zoxide init zsh)"
+
 # Setup and source fzf
 eval "$(fzf --zsh)"
 export FZF_CTRL_T_COMMAND='fd . --type f -H'
 export FZF_ALT_C_COMMAND='fd . --type d -H'
 
-# Shell history & navigation
-eval "$(atuin init zsh)"
-eval "$(zoxide init zsh)"
-
 # BEGIN_KITTY_SHELL_INTEGRATION
 if test -n "$KITTY_INSTALLATION_DIR" -a -e "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; then source "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; fi
 # END_KITTY_SHELL_INTEGRATION
 
-# PATH (from .bash_profile)
-export PATH="${PATH}:$HOME/.local/bin"
+# PATH (prepend user-local bin so it takes priority over system)
+export PATH="$HOME/.local/bin:$PATH"
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
