@@ -20,14 +20,17 @@ setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 setopt INC_APPEND_HISTORY      # append history on every command (replaces PROMPT_COMMAND)
 setopt AUTO_CD                 # shopt -s autocd
 
+# Additional completions (zsh-completions) — must be before compinit
+fpath=(/usr/share/zsh/vendor-completions $fpath)
+
 # Completion
 autoload -Uz compinit
 compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # completion-ignore-case
 zstyle ':completion:*' show-all all                          # show-all-if-ambiguous
 
-# Additional completions (zsh-completions)
-fpath=(/usr/share/zsh/vendor-completions $fpath)
+# Ensure Tab triggers completion (safety net)
+bindkey '^I' complete-word
 
 # Syntax highlighting & autosuggestions
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -73,6 +76,14 @@ export FZF_ALT_C_OPTS="--preview 'eza -la --icons=auto {}'"
 # Shell history & navigation (after fzf so atuin's Ctrl+R takes precedence)
 eval "$(atuin init zsh)"
 eval "$(zoxide init zsh)"
+
+# Home/End keys
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+
+# Ctrl+Left / Ctrl+Right — word-by-word navigation
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
 
 # kitty shell integration
 if test -n "$KITTY_INSTALLATION_DIR" -a -e "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; then source "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; fi
