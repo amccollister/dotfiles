@@ -16,7 +16,7 @@ fi
 HISTFILE=~/.zsh_history
 SAVEHIST=100000
 HISTSIZE=100000
-setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
 setopt INC_APPEND_HISTORY      # append history on every command (replaces PROMPT_COMMAND)
 setopt AUTO_CD                 # shopt -s autocd
 
@@ -30,7 +30,6 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # completion-ignore-
 
 # Syntax highlighting & autosuggestions
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-ZSH_HIGHLIGHT_STYLES[default]='none'
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # aliases
@@ -59,10 +58,9 @@ eval "$(fzf --zsh)"
 
 # fzf defaults: consistent styling + fd as file search
 export FZF_DEFAULT_OPTS="--layout=reverse --border --preview-window=wrap"
-export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 
 # Ctrl+T: file picker with bat preview
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git'
 export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}'"
 
 # Alt+C: directory picker with eza preview
@@ -82,7 +80,7 @@ bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
 
 # kitty shell integration
-if test -n "$KITTY_INSTALLATION_DIR" -a -e "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; then source "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; fi
+[[ -f "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh" ]] && source "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"
 
 # PATH (prepend user-local bin so it takes priority over system)
 export PATH="$HOME/.local/bin:$PATH"
