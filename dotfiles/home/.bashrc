@@ -31,9 +31,6 @@ alias mv='mv -i'
 PS1="\[\033[00;35m\][\[\033[00;32m\]\u@\h \[\033[00;34m\]\W\[\033[00;35m\]]\[\033[00m\]\$ "
 eval "$(dircolors)"
 
-# make discord suck less
-alias discord='discord --ignore-gpu-blocklist --disable-features=UseOzonePlatform --enable-features=VaapiVideoDecoder --use-gl=desktop --enable-gpu-rasterization --enable-zero-copy'
-
 # define functions
 pacfind(){ pacman -Sl | awk '{print $2($4=="" ? "" : " *")}' | fzf --multi --preview 'pacman -Si {1}' | awk '{print $1}' | xargs -ro sudo pacman --noconfirm -S; }
 yayfind(){ yay -Sl | awk '{print $2($4=="" ? "" : " *")}' | fzf --multi --preview 'yay -Si {1}' | awk '{print $1}' | xargs -ro yay --noconfirm -S; }

@@ -34,21 +34,16 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 ZSH_HIGHLIGHT_STYLES[default]='none'
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# (zsh has noclobber on by default — matches `set -o noclobber`)
-
-# apply the aliases and color :)
+# aliases
 alias abort='sudo pacman -Qtdq | sudo pacman -Rns -'
-alias ls='ls --color=auto'
+alias ls='eza --icons=auto'
+alias ll='eza -l --git --icons=auto'
+alias cat='bat'
 alias grep='grep --color'
 alias mv='mv -i'
 
 # prompt — p10k
 source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
-
-
-
-# make discord suck less
-alias discord='discord --ignore-gpu-blocklist --disable-features=UseOzonePlatform --enable-features=VaapiVideoDecoder --use-gl=desktop --enable-gpu-rasterization --enable-zero-copy'
 
 # define functions
 pacfind(){ pacman -Sl | awk '{print $2($4=="" ? "" : " *")}' | fzf --multi --preview 'pacman -Si {1}' | xargs -ro sudo pacman --noconfirm -S; }
@@ -67,9 +62,8 @@ export FZF_ALT_C_COMMAND='fd . --type d -H'
 eval "$(atuin init zsh)"
 eval "$(zoxide init zsh)"
 
-# BEGIN_KITTY_SHELL_INTEGRATION
+# kitty shell integration
 if test -n "$KITTY_INSTALLATION_DIR" -a -e "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; then source "$KITTY_INSTALLATION_DIR/shell-integration/zsh/kitty.zsh"; fi
-# END_KITTY_SHELL_INTEGRATION
 
 # PATH (prepend user-local bin so it takes priority over system)
 export PATH="$HOME/.local/bin:$PATH"
