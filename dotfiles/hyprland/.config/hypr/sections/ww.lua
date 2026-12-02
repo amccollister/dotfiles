@@ -22,15 +22,17 @@ hl.window_rule({ match = { workspace = "special:kitty_drop", class = "negative:d
 hl.window_rule({ match = { class = "flameshot", title = "flameshot" }, decorate = false, no_anim = true, float = true, pin = true, move = { 0, 0 } })
 
 -- Add blur to specific windows -- ignorealpha doesn't blur if alpha is under value
-hl.layer_rule({match = {namespace = "rofi"                       },    blur = true         })
-hl.layer_rule({match = {namespace = "rofi"                       },    ignore_alpha = 0.25 })
-hl.layer_rule({match = {namespace = "swaync-control-center"      },    blur = true         })
-hl.layer_rule({match = {namespace = "swaync-control-center"      },    ignore_alpha = 0.25 })
-hl.layer_rule({match = {namespace = "swaync-notification-window" },    blur = true         })
-hl.layer_rule({match = {namespace = "swaync-notification-window" },    ignore_alpha = 0.25 })
+hl.layer_rule({match = {namespace = "rofi"                       }, blur = true, blur_popups = true, ignore_alpha = 0.5 })
+hl.layer_rule({match = {namespace = "swaync-control-center"      }, blur = true, blur_popups = true, ignore_alpha = 0.5 })
+hl.layer_rule({match = {namespace = "swaync-notification-window" }, blur = true, blur_popups = true, ignore_alpha = 0.5 })
+hl.layer_rule({match = {namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" }, blur = true, blur_popups = true, ignore_alpha = 0.5 })
 
 -- Ignore maximize requests from all apps. You'll probably like this.
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 
 -- Fix some dragging issues with XWayland
 hl.window_rule({ match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false, }, no_focus = true })
+
+-- leave noctalia alone
+hl.layer_rule({match = {namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" }, no_anim = true })
+
