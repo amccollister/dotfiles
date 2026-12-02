@@ -89,19 +89,21 @@ require("lazy").setup({
     {
       "stevearc/conform.nvim",
       event = { "BufWritePre" },
-      opts = {
-        format_on_save = {
-          timeout_ms = 500,
-          lsp_fallback = true,
-        },
-        formatters_by_ft = {
-          lua = { "stylua" },
-          python = { "ruff_format" },
-          rust = { "rustfmt" },
-          json = { "jq" },
-          yaml = { "yamlfix" },
-        },
-      },
+      config = function()
+        require("conform").setup({
+          format_on_save = {
+            timeout_ms = 500,
+            lsp_fallback = true,
+          },
+          formatters_by_ft = {
+            lua = { "stylua" },
+            python = { "ruff_format" },
+            rust = { "rustfmt" },
+            json = { "jq" },
+            yaml = { "yamlfix" },
+          },
+        })
+      end,
     },
 
   },
