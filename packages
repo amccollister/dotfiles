@@ -1,0 +1,56 @@
+# Arch packages required for this dotfiles setup
+# Core desktop / compositor (current — replaced by umbriel later)
+hyprland
+
+# Terminal & file manager
+kitty
+luciole
+
+# Screenshot tools (Noctalia has built-in screenshot + annotation, but grim/wf-recorder may be needed as backend deps)
+slurp
+grim
+wf-recorder
+
+# Audio / brightness / media controls
+pamixer
+brightnessctl
+playerctl
+
+# Clipboard utilities
+wl-clipboard
+
+# Shell
+zsh
+
+# Editor
+neovim
+
+# System / misc
+git
+xdg-utils
+libnotify
+
+# Noctalia suite (community/extra — install with pacman)
+noctalia
+greetd
+noctalia-greeter
+
+# Clipboard persistence via Secret Service (GNOME Keyring unlocks at login via PAM)
+gnome-keyring
+
+# CLI tools (already installed, listed for reference / fresh installs)
+fd
+bat
+zoxide
+git-delta
+eza
+dust
+tldr
+btop
+atuin
+ripgrep
+fzf
+jq
+yq
+tmux
+tree
