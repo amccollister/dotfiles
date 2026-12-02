@@ -1,5 +1,8 @@
 geo.toml
 
+# exclude local shell configs
+lazy-lock.json
+
 # exclude local agent files
 AGENTS.md
 TODO.md
