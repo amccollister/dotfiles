@@ -1,6 +1,7 @@
 # Arch packages required for this dotfiles setup
-# Core desktop / compositor (current — replaced by umbriel later)
-hyprland
+# Compositors (Umbriel is active; Hyprland retained for fallback)
+#hyprland  # uncomment if falling back
+umbriel
 
 # Terminal & file manager
 kitty
