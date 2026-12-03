@@ -17,41 +17,36 @@ files = ["noctalia.toml"]
 [general]
 autostart = ["noctalia"]
 
-# ==============================================================================
-# Environment variables (applied to session)
 [environment]
 ELECTRON_OZONE_PLATFORM_HINT = "wayland"
-XCURSOR_SIZE = "40"
 
 # ==============================================================================
-# Outputs — machine-specific, fixed workspaces per monitor
-# DP-3: ws 1-2 | DP-1: ws 3-4 | DP-2: ws 5-6
+# Outputs
+
+
 [output.DP-3]
 mode = "2560x1440@180"
 position = [0, 0]
-scale = 1.0
 vrr = "fullscreen"
-workspaces = ["1", "2"]
 
 [output.DP-1]
-mode = "2560x1440@360"
+mode = "2560x1440@240"
 position = [2560, 0]
-scale = 1.0
 vrr = "fullscreen"
-workspaces = ["3", "4"]
 
 [output.DP-2]
 mode = "2560x1440@180"
 position = [5120, 0]
-scale = 1.0
 vrr = "fullscreen"
-workspaces = ["5", "6"]
+
+[workspaces]
+empty_above = true
 
 # ==============================================================================
 # Appearance — migrated from Hyprland appearance.lua + decoration.lua
 [appearance]
+prefer_no_csd = true
 border_width = 2
-outer_border_width = 0
 corner_radius = 16
 drag_opacity = 0.75
 opaque_fullscreen = true
@@ -61,7 +56,7 @@ enabled = true
 optimized = true
 passes = 2
 radius = 3
-noise = 0.02
+noise = 0.1
 brightness = 0.9
 contrast = 0.9
 saturation = 1.1
@@ -122,15 +117,16 @@ blur = false
 
 # ==============================================================================
 # Input — migrated from Hyprland controls.lua + appearance.lua input section
-[input.keyboard]
-layout = "us"
-numlock_toggle = true
-repeat_rate = 25
-repeat_delay = 600
+[input.mouse]
+sensitivity = -1
 
 [input.focus]
-follows_mouse = "sloppy"
+follows_mouse = "off"
+follows_mouse_max_scroll = 0.5
 hover_raises = false
+
+[input.cursor]
+size = 40
 
 [input.touchpad]
 natural_scroll = true
@@ -146,45 +142,36 @@ sensitivity = 0.0
 [keybinds]
 
 # Applications and session
+"Mod" = "overview-toggle"
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+C" = "spawn noctalia msg panel-toggle clipboard"
-"Mod+D" = "spawn noctalia msg panel-toggle launcher"
+"Mod+TAB" = "spawn noctalia msg panel-toggle launcher"
 "Mod+E" = "spawn luciole"
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+L" = "spawn noctalia msg session lock"
-"Mod+M" = "session-quit"
-"Mod+V" = "layout-toggle-split"
+
+# window binds
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+Ctrl+F" = { action = "window-toggle-floating", repeat = false }
 
 # Shift keybinds
-"Mod+Shift+F" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+Q" = { action = "window-close", repeat = false }
-"Mod+Shift+R" = "config-reload"
 "Mod+Shift+S" = "spawn noctalia msg screenshot-region"
 
-# Workspace navigation (1-9 + 0 for ws 10)
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
-"Mod+0" = "workspace-switch 10"
+# focus navigation via keyboard and mouse
+"Mod+W" = "window-focus-or-workspace-up"
+"Mod+A" = "window-focus-or-output-left"
+"Mod+S" = "window-focus-or-workspace-down"
+"Mod+D" = "window-focus-or-output-right"
+"Mod+Alt+W" = "window-move-to-workspace-previous"
+"Mod+Alt+A" = "window-move-or-output-left"
+"Mod+Alt+S" = "window-move-to-workspace-next"
+"Mod+Alt+D" = "window-move-or-output-right"
 
-# Move window to workspace (1-9 + 0)
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
-"Mod+Shift+0" = "window-move-to-workspace 10"
+"Mod+WheelUp" = { action = "window-focus-or-workspace-up", cooldown_ms = 100 }
+"Mod+Shift+WheelUp" = { action = "window-focus-or-output-left", cooldown_ms = 100 }
+"Mod+WheelDown" = { action = "window-focus-or-workspace-down", cooldown_ms = 100 }
+"Mod+Shift+WheelDown" = { action = "window-focus-or-output-right", cooldown_ms = 100 } 
 
 # Alt+Tab window switcher (Noctalia)
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
@@ -203,19 +190,21 @@ sensitivity = 0.0
 "XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
 
 # Scratchpad (dropdown terminal) — all actions target named scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad terminal", repeat = false }
-"Mod+Space" = "scratchpad-toggle terminal"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad terminal", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next terminal"
+"Mod+Escape" = "scratchpad-toggle terminal"
+
+"Mod+MouseMiddle" = "layout-scroll-drag"
 
 # ==============================================================================
 # Layout — dwindle with preserve_split (Hyprland default)
 [layout]
-mode = "dwindle"
-extent_presets = [0.333, 0.5, 0.667]
+mode = "scrolling"
+new_exits_fullscreen = ["all"] 
 
-[layout.dwindle]
-preserve_split = true
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = true
+center_focused = "never"
+center_on_overview_select = false
 
 # ==============================================================================
 # Scratchpad — dropdown terminal (replaces Hyprland special workspace)
@@ -307,8 +296,11 @@ match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
 # ==============================================================================
-# Overview — hot corner opens overview
-[hot_corners.top_left]
-enabled = true
-delay_ms = 500
-action = "overview-open"
+# Overview 
+[overview]
+zoom = 0.6
+scroll_factor_horizontal = 0.5
+scroll_factor_vertical = 0.5
+workspace_wallpaper = false
+shortcut_keys = "1234qwer"
+
