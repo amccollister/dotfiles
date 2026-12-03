@@ -6,7 +6,8 @@ files = []
 [include.optional]
 files = ["noctalia.toml"]
 
-# ==============================================================================
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "wayland"
 
 [general]
 autostart = [
@@ -18,8 +19,12 @@ autostart = [
     "kitty --session ~/.config/kitty/drop.kitty-session --class dropcat",
 ]
 
-[environment]
-ELECTRON_OZONE_PLATFORM_HINT = "wayland"
+[overview]
+zoom = 0.6
+scroll_factor_horizontal = 0.5
+scroll_factor_vertical = 0.5
+workspace_wallpaper = false
+shortcut_keys = "1234qwer"
 
 # ==============================================================================
 
@@ -37,7 +42,6 @@ vrr = "fullscreen"
 mode = "2560x1440@180"
 position = [5120, 0]
 vrr = "fullscreen"
-
 
 # ==============================================================================
 
@@ -63,7 +67,6 @@ enabled = true
 softness = 10
 offset_x = 2
 offset_y = 2
-
 
 # ==============================================================================
 
@@ -188,7 +191,6 @@ sensitivity = 0.0
 
 # Scratchpad (dropdown terminal) — all actions target named scratchpad
 "Mod+Escape" = "scratchpad-toggle terminal"
-#"Mod+Escape" = { action = "spawn ~/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty toggle", repeat = false }
 
 "Mod+Shift+MouseLeft" = "layout-scroll-drag"
 
@@ -204,8 +206,6 @@ default_extent_fraction = 0.5
 center_underfull_strip = true
 center_focused = "never"
 center_on_overview_select = false
-
-# ==============================================================================
 
 [workspaces]
 empty_above = true
@@ -251,7 +251,6 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
-
 # align applications to monitors
 # left monitor
 [[window_rule]]
@@ -284,8 +283,6 @@ default_scratchpad = "terminal"
 default_floating_size = { width = 0.99, height = 0.6 }
 default_position = { x = 16, y = 8, anchor = "top_left" }
 
-# ==============================================================================
-
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 blur = true
@@ -293,11 +290,3 @@ blur_ignore_alpha = 0.25
 
 # ==============================================================================
 
-[overview]
-zoom = 0.6
-scroll_factor_horizontal = 0.5
-scroll_factor_vertical = 0.5
-workspace_wallpaper = false
-shortcut_keys = "1234qwer"
-
-# ==============================================================================
