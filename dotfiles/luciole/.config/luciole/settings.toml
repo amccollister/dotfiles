@@ -1,17 +1,25 @@
 schema_version = 1
 
 [browser]
+accessed_column_width = 156
 always_show_full_path = true
 always_show_status_bar = true
 chooser_hidden_last = true
 chooser_show_hidden = true
 chooser_show_preview = true
+created_column_width = 156
 directories_first = true
 drop_action = "move"
 expandable_folders = true
 filename_truncation = "end"
 group_by = "none"
+group_column_width = 128
 hidden_last = true
+location_column_width = 260
+modified_column_width = 156
+name_column_width = 318
+owner_column_width = 128
+permissions_column_width = 112
 restore_last_window = true
 show_accessed_column = true
 show_created_column = true
@@ -20,6 +28,8 @@ show_hidden = true
 show_owner_column = true
 show_permissions_column = true
 show_sidebar = true
+size_column_width = 118
 sort_by = "name"
 sort_descending = false
+type_column_width = 152
 view_mode = "list"
