@@ -15,7 +15,13 @@ files = ["noctalia.toml"]
 # ==============================================================================
 # General
 [general]
-autostart = ["noctalia"]
+autostart = [
+    "noctalia",
+    "spotify-launcher",
+    "firefox",
+    "obsidian --enable-features=UseOzonePlatform --ozone-platform=wayland",
+    "vesktop"
+]
 
 [environment]
 ELECTRON_OZONE_PLATFORM_HINT = "wayland"
@@ -126,7 +132,7 @@ follows_mouse_max_scroll = 0.5
 hover_raises = false
 
 [input.cursor]
-size = 40
+size = 42
 
 [input.touchpad]
 natural_scroll = true
@@ -192,7 +198,7 @@ sensitivity = 0.0
 # Scratchpad (dropdown terminal) — all actions target named scratchpad
 "Mod+Escape" = "scratchpad-toggle terminal"
 
-"Mod+MouseMiddle" = "layout-scroll-drag"
+"Mod+Shift+MouseLeft" = "layout-scroll-drag"
 
 # ==============================================================================
 # Layout — dwindle with preserve_split (Hyprland default)
@@ -246,25 +252,30 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
-# Steam → workspace 1 (from Hyprland ww.lua)
+# Steam/Spotify → DP-3 (left monitor)
 [[window_rule]]
 match.app_id = "^steam$"
-default_workspace = 1
+default_output = "DP-3"
 
-# Spotify → workspace 1
+# Spotify → DP-3 (left monitor)
 [[window_rule]]
 match.app_id = "^spotify$"
-default_workspace = 1
+default_output = "DP-3"
 
-# Vesktop → workspace 5
+# Firefox → DP-1 (center monitor)
 [[window_rule]]
-match.app_id = "^vesktop$"
-default_workspace = 5
+match.app_id = "^firefox$"
+default_output = "DP-1"
 
-# Obsidian → workspace 6
+# Obsidian → DP-2 (right monitor)
 [[window_rule]]
 match.app_id = "^md[.]Obsidian$"
-default_workspace = 6
+default_output = "DP-2"
+
+# Vesktop → DP-2 (right monitor)
+[[window_rule]]
+match.app_id = "^vesktop$"
+default_output = "DP-2"
 
 # Terminal scratchpad — float and size (from Hyprland kitty_drop rules)
 [[window_rule]]
