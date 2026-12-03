@@ -1,12 +1,12 @@
 # dotfiles — Arch Linux Desktop
 
-**Current stack:** Hyprland + Noctalia v5 suite + Luciole + greetd
+**Current stack:** Umbriel + Noctalia v5 suite + Luciole + greetd
 
 ## What's installed
 
 | Layer | Component | Purpose |
 |-------|-----------|---------|
-| Compositor | **Hyprland** | Window management (will migrate to Umbriel later) |
+| Compositor | **Umbriel** | Scrolling layout, TOML config |
 | Shell | **Noctalia v5** | Bar, launcher, notifications, clipboard, lock screen, media, wallpaper picker |
 | Greeter | **greetd + noctalia-greeter** | Login screen with appearance sync from desktop |
 | Terminal | **Kitty** | Dropdown terminal (`kitty_drop` scratchpad) |
@@ -46,12 +46,13 @@ AUR helpers (yay/paru) are optional — the installer will prompt if you have an
 1. **Clipboard persistence** uses file-based storage (`~/.local/state/noctalia/storage.key`)
 2. **greetd** is enabled by the installer — reboot to see the greeter
 3. **Noctalia config** lives in `~/.config/noctalia/` (TOML, hot-reload on change)
-4. **Neovim** will install plugins on first launch (`:Lazy sync`)
+4. **Umbriel config** lives in `~/.config/umbriel/config.toml`
+5. **Neovim** will install plugins on first launch (`:Lazy sync`)
 
 ### Customizing
 
-- Bar widgets / appearance → `~/.config/noctalia/settings.toml` or middle-click any widget to edit visually
-- Hyprland keybinds → `~/.config/hypr/sections/controls.lua`
+- Bar widgets / appearance → `~/.config/noctalia/` (TOML, hot-reload) or middle-click any widget to edit visually
+- Umbriel keybinds/layout → `~/.config/umbriel/config.toml`
 - Zsh prompt/tools → `~/.zshrc` (stowed from `dotfiles/home/.zshrc`)
 - Neovim plugins → `~/.config/nvim/init.lua`
 
@@ -59,36 +60,33 @@ AUR helpers (yay/paru) are optional — the installer will prompt if you have an
 
 | Directory | Purpose |
 |-----------|---------|
-| `dotfiles/hyprland/` | Hyprland compositor config (Lua DSL) |
+| `dotfiles/hyprland/` | Hyprland compositor config (Lua DSL, retained for reference/fallback) |
 | `dotfiles/kitty/` | Terminal emulator + scratchpad session |
 | `dotfiles/luciole/` | File manager config |
-| `dotfiles/nvim/` | Neovim config (Kickstart base + snacks + conform) |
+| `dotfiles/nvim/` | Neovim config (lazy.nvim + snacks + conform) |
 | `dotfiles/noctalia/` | Noctalia shell config (TOML, merged at runtime) |
 | `dotfiles/sunsetr/` | Color temperature daemon (keep until nightlight widget covers it) |
+| `dotfiles/umbriel/` | Umbriel compositor config (TOML) |
 
-## Keybinds (Hyprland + Noctalia)
+## Keybinds (Umbriel + Noctalia)
 
 | Bind | Action |
 |------|--------|
-| `Super` | Main modifier |
+| `Super` | Main modifier / overview toggle |
 | `Super + Return` | Kitty terminal |
-| `Super + D` | Launcher panel |
+| `Super + Tab` | Launcher panel |
 | `Super + C` | Clipboard history |
 | `Super + E` | Luciole file manager |
 | `Super + L` | Lock screen (Noctalia PAM-based) |
 | `Super + F` | Toggle fullscreen |
-| `Super + V` | Toggle split (dwindle) |
-| `Super + G` | Pseudo-tiling |
+| `Super + Shift + Ctrl + F` | Toggle floating |
 | `Super + Escape` | Dropdown terminal (`kitty_drop`) |
-| `Super + 1-9/0` | Focus workspace 1-10 |
 | `Alt + Tab` | Window switcher (Noctalia) |
-| `Super + Shift + S` | Screenshot region |
 
 Media keys route through Noctalia for OSD display. Full list in AGENTS.md.
 
 ## Migration history
 
-This repo tracks the migration from **Hyprland + Waybar + Rofi + SwayNC + Hyprlock** to the **Noctalia v5 suite**. All legacy tools have been removed; only Hyprland remains as compositor until Umbriel is ready.
+This repo tracks the migration from **Hyprland + Waybar + Rofi + SwayNC + Hyprlock** to the **Noctalia v5 suite**. All legacy tools have been removed. The `noctalia` branch was merged into `main`; Hyprland configs are retained in `dotfiles/hyprland/` for reference.
 
-- `main` branch — old stack (Waybar/Rofi/SwayNC/Hyprlock)
-- `noctalia` branch — current (this snapshot, fully functional)
+- `main` branch — current (fully migrated to Noctalia + Umbriel)
