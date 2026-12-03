@@ -19,7 +19,7 @@ order = ["status"]
     capsule_padding = 5.0
     center = ["media"]
     contact_shadow = true
-    enabled = false
+    enabled = true
     end = [
         "sysmon",
         "clipboard",
