@@ -29,7 +29,6 @@ ELECTRON_OZONE_PLATFORM_HINT = "wayland"
 # ==============================================================================
 # Outputs
 
-
 [output.DP-3]
 mode = "2560x1440@180"
 position = [0, 0]
@@ -61,8 +60,8 @@ opaque_fullscreen = true
 enabled = true
 optimized = true
 passes = 2
-radius = 3
-noise = 0.1
+radius = 5
+noise = 0.03
 brightness = 0.9
 contrast = 0.9
 saturation = 1.1
@@ -152,6 +151,7 @@ sensitivity = 0.0
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+C" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+TAB" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Shift+TAB" = "spawn noctalia msg panel-toggle control-center"
 "Mod+E" = "spawn luciole"
 "Mod+L" = "spawn noctalia msg session lock"
 
@@ -169,15 +169,26 @@ sensitivity = 0.0
 "Mod+A" = "window-focus-or-output-left"
 "Mod+S" = "window-focus-or-workspace-down"
 "Mod+D" = "window-focus-or-output-right"
-"Mod+Alt+W" = "window-move-to-workspace-previous"
-"Mod+Alt+A" = "window-move-or-output-left"
-"Mod+Alt+S" = "window-move-to-workspace-next"
-"Mod+Alt+D" = "window-move-or-output-right"
 
-"Mod+WheelUp" = { action = "window-focus-or-workspace-up", cooldown_ms = 100 }
-"Mod+Shift+WheelUp" = { action = "window-focus-or-output-left", cooldown_ms = 100 }
-"Mod+WheelDown" = { action = "window-focus-or-workspace-down", cooldown_ms = 100 }
-"Mod+Shift+WheelDown" = { action = "window-focus-or-output-right", cooldown_ms = 100 } 
+# cycle column width presets
+"Mod+R" = "window-cycle-primary-extent"
+
+# Move window within workspace (I/K up/down, J/L left/right)
+"Mod+Shift+I" = "window-move-up"
+"Mod+Shift+K" = "window-move-down"
+"Mod+Shift+J" = "window-move-left"
+"Mod+Shift+L" = "window-move-right"
+
+# Move window across workspaces (same directions)
+"Mod+Ctrl+Shift+I" = "window-move-or-workspace-up"
+"Mod+Ctrl+Shift+K" = "window-move-or-workspace-down"
+"Mod+Ctrl+Shift+J" = "window-move-or-output-left"
+"Mod+Ctrl+Shift+L" = "window-move-or-output-right"
+
+"Mod+WheelUp" = { action = "window-focus-or-workspace-up", cooldown_ms = 150 }
+"Mod+Shift+WheelUp" = { action = "window-focus-or-output-left", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "window-focus-or-workspace-down", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "window-focus-or-output-right", cooldown_ms = 150 } 
 
 # Alt+Tab window switcher (Noctalia)
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
@@ -201,9 +212,10 @@ sensitivity = 0.0
 "Mod+Shift+MouseLeft" = "layout-scroll-drag"
 
 # ==============================================================================
-# Layout — dwindle with preserve_split (Hyprland default)
+# Layout — niri-like scrolling 
 [layout]
 mode = "scrolling"
+extent_presets = [0.25, 0.333, 0.5, 0.667, 0.75]
 new_exits_fullscreen = ["all"] 
 
 [layout.scrolling]
@@ -225,12 +237,13 @@ spawn_when_empty = "kitty --session ~/.config/kitty/drop.kitty-session --class d
 # Blur every window over the cached wallpaper blur (from appearance.lua)
 [[window_rule]]
 blur = true
+blur_optimized = true
 
 # Noctalia main window — float with proportional size (monitor_w*0.5625 monitor_h*0.85)
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
-default_floating_size_px = { width = 1440, height = 1224 }
+default_floating_size_px = { width = 1020, height = 900 }
 
 # Umbriel share picker — float
 [[window_rule]]
@@ -294,16 +307,11 @@ match.is_focused = true
 opacity = 1.0
 
 # ==============================================================================
-# Layer rules — migrated from Hyprland layer rules for Noctalia surfaces
+# Layer rules
 [[layer_rule]]
-match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 blur = true
-blur_ignore_alpha = 0.5
-blur_popups = true
-
-# Panels, dock, notifications and OSDs blur live content behind them
-[[layer_rule]]
-match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_ignore_alpha = 0.6
 blur_optimized = false
 
 # ==============================================================================
