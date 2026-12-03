@@ -1,10 +1,12 @@
-# Umbriel configuration — migrated from Hyprland
-#
-# Mapped from dotfiles/hyprland/.config/hypr/ to ~/.config/umbriel/config.toml
-# Check edits with `umbriel config validate`
 
 # ==============================================================================
-# Includes
+
+# TODO
+# Fix noctalia panels not being blurred if floating
+# Add drag physics
+# Generally improve animations - https://docs.noctalia.dev/umbriel/animation/#animation
+# Do something with workspace reveal
+# Fix the kitty dropdown / scratchpad usage
 
 [include]
 files = []
@@ -13,7 +15,7 @@ files = []
 files = ["noctalia.toml"]
 
 # ==============================================================================
-# General
+
 [general]
 autostart = [
     "noctalia",
@@ -27,7 +29,6 @@ autostart = [
 ELECTRON_OZONE_PLATFORM_HINT = "wayland"
 
 # ==============================================================================
-# Outputs
 
 [output.DP-3]
 mode = "2560x1440@180"
@@ -48,7 +49,7 @@ vrr = "fullscreen"
 empty_above = true
 
 # ==============================================================================
-# Appearance — migrated from Hyprland appearance.lua + decoration.lua
+
 [appearance]
 prefer_no_csd = true
 border_width = 2
@@ -72,17 +73,9 @@ softness = 10
 offset_x = 2
 offset_y = 2
 
-# Background color (replaces Hyprland misc.background_color)
-#[colors]
-#backdrop = "#000000FF"
-#shadow = "#0000007F"
 
 # ==============================================================================
-# Animation — converted from Hyprland Bézier curves to native springs
-# easeInOutCubic → spring:1,900 (smooth overshoot)
-# almostLinear → spring:1,600 (gentle curve)
-# fluid → spring:1,800 (responsive)
-# snappy → spring:1,1400 (fast settle)
+
 [animation]
 enabled = true
 duration_ms = 250
@@ -111,17 +104,26 @@ curve = "spring:1,900"
 [animation.workspaces]
 style = "slide"
 enabled = true
-curve = "spring:1,800"
+duration_ms = 300
+curve = "easeout"
 
-# Scratchpad show/hide (replaces Hyprland special workspace animation)
 [animation.scratchpad]
 enabled = true
-curve = "spring:1,600"
-dim = 0.8
-blur = false
+curve = "spring:1,800"
+dim = 0.25
+blur = true
+
+[animation.windows_drag]
+physics = true
+stiffness = 50.0
+damping = 10.0
+coupling = 250.0
+pointer_response = 3
+max_displacement_px = 50
+settle_after_pause_s = 2
 
 # ==============================================================================
-# Input — migrated from Hyprland controls.lua + appearance.lua input section
+
 [input.mouse]
 sensitivity = -1
 
@@ -143,9 +145,8 @@ name = "SYNA30B7:00-06cb:ce19-touchpad"
 sensitivity = 0.0
 
 # ==============================================================================
-# Keybinds — migrated from Hyprland controls.lua
-[keybinds]
 
+[keybinds]
 # Applications and session
 "Mod" = "overview-toggle"
 "Mod+Return" = { action = "spawn kitty", repeat = false }
@@ -208,11 +209,12 @@ sensitivity = 0.0
 
 # Scratchpad (dropdown terminal) — all actions target named scratchpad
 "Mod+Escape" = "scratchpad-toggle terminal"
+#"Mod+Escape" = { action = "spawn ~/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty toggle", repeat = false }
 
 "Mod+Shift+MouseLeft" = "layout-scroll-drag"
 
 # ==============================================================================
-# Layout — niri-like scrolling 
+
 [layout]
 mode = "scrolling"
 extent_presets = [0.25, 0.333, 0.5, 0.667, 0.75]
@@ -225,14 +227,13 @@ center_focused = "never"
 center_on_overview_select = false
 
 # ==============================================================================
-# Scratchpad — dropdown terminal (replaces Hyprland special workspace)
+
 [[scratchpad]]
 name = "terminal"
 spawn_when_empty = "kitty --session ~/.config/kitty/drop.kitty-session --class dropcat"
+hide_when_empty = true
 
 # ==============================================================================
-# Window rules — migrated from Hyprland ww.lua + appearance.lua
-# Rules combine in order; later values override earlier ones.
 
 # Blur every window over the cached wallpaper blur (from appearance.lua)
 [[window_rule]]
@@ -306,15 +307,14 @@ match.is_focused = true
 opacity = 1.0
 
 # ==============================================================================
-# Layer rules
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 blur = true
 blur_ignore_alpha = 0.6
-blur_optimized = false
 
 # ==============================================================================
-# Overview 
+
 [overview]
 zoom = 0.6
 scroll_factor_horizontal = 0.5
@@ -322,3 +322,4 @@ scroll_factor_vertical = 0.5
 workspace_wallpaper = false
 shortcut_keys = "1234qwer"
 
+# ==============================================================================
