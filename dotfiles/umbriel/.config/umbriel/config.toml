@@ -1,15 +1,7 @@
-
 # ==============================================================================
 
-# TODO
-# Fix noctalia panels not being blurred if floating
-# Fix the kitty dropdown / scratchpad usage
-
 [include]
-files = [
-  "/usr/share/umbriel/effects/animation/reveal/effect.toml",
-  "/usr/share/umbriel/effects/animation/squash/effect.toml",
-]
+files = []
 
 [include.optional]
 files = ["noctalia.toml"]
@@ -22,7 +14,7 @@ autostart = [
     "spotify-launcher",
     "firefox",
     "obsidian --enable-features=UseOzonePlatform --ozone-platform=wayland",
-    "vesktop"
+    "vesktop",
 ]
 
 [environment]
@@ -45,8 +37,6 @@ mode = "2560x1440@180"
 position = [5120, 0]
 vrr = "fullscreen"
 
-[workspaces]
-empty_above = true
 
 # ==============================================================================
 
@@ -128,7 +118,6 @@ size = 42
 natural_scroll = true
 sensitivity = 0.0
 
-# Per-device: Synaptics touchpad (from Hyprland hl.device)
 [[input.device]]
 name = "SYNA30B7:00-06cb:ce19-touchpad"
 sensitivity = 0.0
@@ -217,6 +206,9 @@ center_on_overview_select = false
 
 # ==============================================================================
 
+[workspaces]
+empty_above = true
+
 [[scratchpad]]
 name = "terminal"
 spawn_when_empty = "kitty --session ~/.config/kitty/drop.kitty-session --class dropcat"
@@ -224,9 +216,16 @@ hide_when_empty = true
 
 # ==============================================================================
 
-# Blur every window over the cached wallpaper blur (from appearance.lua)
 [[window_rule]]
 blur = true
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.9
+
+[[window_rule]]
+match.is_focused = true
+opacity = 0.97
 
 # Noctalia main window — float with proportional size (monitor_w*0.5625 monitor_h*0.85)
 [[window_rule]]
@@ -286,21 +285,12 @@ match.title = ".*dropcat.*"
 default_floating = true
 default_floating_size = { width = 0.99, height = 0.5 }
 
-# Unfocused window opacity (from Hyprland decoration.inactive_opacity)
-[[window_rule]]
-match.is_focused = false
-opacity = 0.85
-
-[[window_rule]]
-match.is_focused = true
-opacity = 1.0
-
 # ==============================================================================
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 blur = true
-blur_ignore_alpha = 0.6
+blur_ignore_alpha = 0.25
 
 # ==============================================================================
 
