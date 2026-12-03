@@ -58,7 +58,7 @@ opaque_fullscreen = true
 
 [appearance.blur]
 enabled = true
-optimized = true
+optimized = false
 passes = 2
 radius = 5
 noise = 0.03
@@ -73,9 +73,9 @@ offset_x = 2
 offset_y = 2
 
 # Background color (replaces Hyprland misc.background_color)
-[colors]
-backdrop = "#000000FF"
-shadow = "#0000007F"
+#[colors]
+#backdrop = "#000000FF"
+#shadow = "#0000007F"
 
 # ==============================================================================
 # Animation — converted from Hyprland Bézier curves to native springs
@@ -237,7 +237,6 @@ spawn_when_empty = "kitty --session ~/.config/kitty/drop.kitty-session --class d
 # Blur every window over the cached wallpaper blur (from appearance.lua)
 [[window_rule]]
 blur = true
-blur_optimized = true
 
 # Noctalia main window — float with proportional size (monitor_w*0.5625 monitor_h*0.85)
 [[window_rule]]
