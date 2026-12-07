@@ -109,6 +109,7 @@ pointer_response = 3
 max_displacement_px = 50
 settle_after_pause_s = 2
 
+
 # ==============================================================================
 # input.toml
 
