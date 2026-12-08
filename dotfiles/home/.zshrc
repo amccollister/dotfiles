@@ -69,11 +69,15 @@ export FZF_ALT_C_OPTS="--preview 'eza -la --icons=auto {}'"
 
 # Shell history & navigation (after fzf so atuin's Ctrl+R takes precedence)
 eval "$(atuin init zsh)"
+
+# Re-bind fzf after atuin (atuin can override Ctrl+T)
+bindkey '^T' fzf-file-widget
 eval "$(zoxide init zsh)"
 
-# Home/End keys
+# Home/End/Delete keys
 bindkey '^[[H' beginning-of-line
 bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
 
 # Ctrl+Left / Ctrl+Right — word-by-word navigation
 bindkey '^[[1;5D' backward-word
