@@ -13,11 +13,12 @@ ELECTRON_OZONE_PLATFORM_HINT = "wayland"
 [general]
 autostart = [
     "noctalia",
-    "spotify-launcher",
-    "firefox",
     "obsidian --enable-features=UseOzonePlatform --ozone-platform=wayland",
-    "vesktop",
     "kitty --session ~/.config/kitty/drop.kitty-session --class dropcat",
+    "firefox",
+    "spotify-launcher",
+    "vesktop",
+    "steam",
 ]
 
 [overview]
