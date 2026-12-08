@@ -123,6 +123,7 @@ corner_radius_scale = 1.5
 date_format = ""
 external_ip_enabled = true
 font_family = "Jost*"
+polkit_agent = true
 polkit_colorize_icons = true
 screen_time_colorize_icons = true
 screen_time_enabled = true
