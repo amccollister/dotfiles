@@ -11,6 +11,7 @@ files = ["noctalia.toml"]
 ELECTRON_OZONE_PLATFORM_HINT = "wayland"
 
 [general]
+show_cheatsheet = false
 autostart = [
     "noctalia",
     "obsidian --enable-features=UseOzonePlatform --ozone-platform=wayland",
