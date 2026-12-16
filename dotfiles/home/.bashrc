@@ -39,11 +39,7 @@ yeet(){ pacman -Qqt | fzf --multi --preview 'pacman -Qi {1}' | xargs -ro sudo pa
 # Use bash-completion, if available
 [[ $PS1 && -f /usr/share/bash-completion/bash_completion ]] && \
     . /usr/share/bash-completion/bash_completion
-source /usr/share/doc/pkgfile/command-not-found.bash
-
-# Source the wal theme for terminals and TTYs
-(cat ~/.cache/wal/sequences &)
-source ~/.cache/wal/colors-tty.sh
+[[ -f /usr/share/doc/pkgfile/command-not-found.bash ]] && source /usr/share/doc/pkgfile/command-not-found.bash
 
 # Setup and source fzf
 # [ -f ~/.fzf.bash ] && source ~/.fzf.bash ### Old version

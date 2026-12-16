@@ -22,6 +22,11 @@ wl-clipboard
 
 # Shell & CLI tools
 zsh
+zsh-completions
+zsh-syntax-highlighting
+zsh-autosuggestions
+zsh-theme-powerlevel10k
+pkgfile
 fd
 bat
 zoxide

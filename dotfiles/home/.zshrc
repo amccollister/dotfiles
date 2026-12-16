@@ -51,7 +51,7 @@ yayfind(){ yay -Sl | awk '{print $2($4=="" ? "" : " *")}' | fzf --multi --previe
 yeet(){ pacman -Qqt | fzf --multi --preview 'pacman -Qi {1}' | xargs -ro sudo pacman -Rns; }
 
 # pkgfile command-not-found
-source /usr/share/doc/pkgfile/command-not-found.zsh
+[[ -f /usr/share/doc/pkgfile/command-not-found.zsh ]] && source /usr/share/doc/pkgfile/command-not-found.zsh
 
 # Setup and source fzf (before atuin so atuin can override Ctrl+R)
 eval "$(fzf --zsh)"

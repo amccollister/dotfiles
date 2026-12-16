@@ -52,6 +52,7 @@ AUR helpers (yay/paru) are optional — the installer will prompt if you have an
 ### Customizing
 
 - Bar widgets / appearance → `~/.config/noctalia/` (TOML, hot-reload) or middle-click any widget to edit visually
+- Machine-specific overrides (monitor names, wallpaper paths, lockscreen layout) → `~/.config/noctalia/local.toml` (gitignored — edit per machine)
 - Umbriel keybinds/layout → `~/.config/umbriel/config.toml`
 - Zsh prompt/tools → `~/.zshrc` (stowed from `dotfiles/home/.zshrc`)
 - Neovim plugins → `~/.config/nvim/init.lua`
@@ -60,12 +61,10 @@ AUR helpers (yay/paru) are optional — the installer will prompt if you have an
 
 | Directory | Purpose |
 |-----------|---------|
-| `dotfiles/hyprland/` | Hyprland compositor config (Lua DSL, retained for reference/fallback) |
 | `dotfiles/kitty/` | Terminal emulator + scratchpad session |
 | `dotfiles/luciole/` | File manager config |
 | `dotfiles/nvim/` | Neovim config (lazy.nvim + snacks + conform) |
 | `dotfiles/noctalia/` | Noctalia shell config (TOML, merged at runtime) |
-| `dotfiles/sunsetr/` | Color temperature daemon (keep until nightlight widget covers it) |
 | `dotfiles/umbriel/` | Umbriel compositor config (TOML) |
 
 ## Keybinds (Umbriel + Noctalia)
@@ -78,7 +77,8 @@ AUR helpers (yay/paru) are optional — the installer will prompt if you have an
 | `Super + C` | Clipboard history |
 | `Super + E` | Luciole file manager |
 | `Super + L` | Lock screen (Noctalia PAM-based) |
-| `Super + F` | Toggle fullscreen |
+| `Super + F` | Toggle maximize |
+| `Super + Shift + F` | Toggle fullscreen |
 | `Super + Shift + Ctrl + F` | Toggle floating |
 | `Super + Escape` | Dropdown terminal (`kitty_drop`) |
 | `Alt + Tab` | Window switcher (Noctalia) |
@@ -87,6 +87,6 @@ Media keys route through Noctalia for OSD display. Full list in AGENTS.md.
 
 ## Migration history
 
-This repo tracks the migration from **Hyprland + Waybar + Rofi + SwayNC + Hyprlock** to the **Noctalia v5 suite**. All legacy tools have been removed. The `noctalia` branch was merged into `main`; Hyprland configs are retained in `dotfiles/hyprland/` for reference.
+This repo tracks the migration from **Hyprland + Waybar + Rofi + SwayNC + Hyprlock** to the **Noctalia v5 suite**. All legacy tools have been removed. The `noctalia` branch was merged into `main`; Hyprland configs were deleted from the tree — recover them from git history (the commit before `fc0a05a`) if ever needed.
 
 - `main` branch — current (fully migrated to Noctalia + Umbriel)
